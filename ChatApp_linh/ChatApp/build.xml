@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ChatApp" default="run" basedir=".">
+    <description>Chat App - Java NetBeans</description>
+    <property name="src.dir"     value="src"/>
+    <property name="build.dir"   value="build"/>
+    <property name="dist.dir"    value="dist"/>
+    <property name="main.class"  value="chatapp.Main"/>
+
+    <path id="classpath">
+        <fileset dir="lib" includes="*.jar"/>
+    </path>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <target name="compile" depends="clean">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}"
+               encoding="UTF-8" source="11" target="11"
+               classpathref="classpath" includeantruntime="false"/>
+    </target>
+
+    <target name="run" depends="compile">
+        <java classname="${main.class}" classpathref="classpath" fork="true">
+            <classpath path="${build.dir}"/>
+        </java>
+    </target>
+
+    <target name="run-server" depends="compile">
+        <java classname="${main.class}" classpathref="classpath" fork="true">
+            <classpath path="${build.dir}"/>
+            <arg value="--server"/>
+        </java>
+    </target>
+</project>
